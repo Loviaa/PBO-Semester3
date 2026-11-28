@@ -1,7 +1,7 @@
 package Projek_Individu;
 //Hierarchi - banyak anak mewarisi 1 induk
-// CLASS INDUK (PARENT / SUPERCLASS)
 
+// CLASS INDUK (PARENT / SUPERCLASS)
 public class Pakaian {
 
     // Atribut private (Encapsulation)
@@ -66,8 +66,6 @@ class Jeans extends Pakaian {
         super("Jeans", "Tidak ditentukan");
     } //manggil constructor dari class induk
 
-
-    // 
     @Override
     public String getCatatan() {
         return "Dicuci dalam keadaan terbalik";

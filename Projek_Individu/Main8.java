@@ -5,17 +5,15 @@ import java.util.Scanner;
 public class Main8 {
 
     static int jumlahTransaksi = 0; //nyimpan jumlah transaksi
-    // STATIC METHOD - menampilkan jumlah transaksi.
+
     static void tampilJumlahTransaksi() {
         System.out.println("Total transaksi berhasil : " + jumlahTransaksi);
     }
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-
         Laundry7 laundry = new Laundry7();
 
-        // Deklarasi variabel
         double totalbiaya, diskon, totalbayar;
         double berat;
 
@@ -29,12 +27,10 @@ public class Main8 {
         // Menyimpan daftar pakaian menggunakan String
         String daftarPakaian = "";
 
-        // Tampilan awal program
         System.out.println("==============================");
         System.out.println("        Program Laundry       ");
         System.out.println("==============================");
 
-        // Input data pelanggan
         System.out.print("Nama Pelanggan : ");
         laundry.setNamapelanggan(input.nextLine());
 
@@ -60,7 +56,6 @@ public class Main8 {
         //tambah jenis pakaian dalam satu transaksi.
         while (tambah.equalsIgnoreCase("y")) {
 
-            // Menampilkan pilihan jenis pakaian
             System.out.println("\n------------------------------");
             System.out.println("        Jenis Pakaian         ");
             System.out.println("------------------------------");
@@ -75,175 +70,166 @@ public class Main8 {
             pilihjenis = input.nextInt();
             input.nextLine();
 
-            // Validasi pilihan pakaian
-            if (pilihjenis < 1 || pilihjenis > 6) {
-                System.out.println("Jenis pakaian tidak tersedia!");
-                continue;
-            }
-
-            if (pilihjenis == 4) {
-
-                // Jeans tidak perlu memilih warna
-                pakaian = new Jeans();
-
-            } else {
-
-                String warna;
-
-                System.out.print("Warna : ");
-                warna = input.nextLine();
-
-                // Menentukan object berdasarkan pilihan
-                switch (pilihjenis) {
-                    case 1:
-                        pakaian = new Kaos(warna);
-                        break;
-
-                    case 2:
-                        pakaian = new Kemeja(warna);
-                        break;
-
-                    case 3:
-                        pakaian = new Celana(warna);
-                        break;
-
-                    case 5:
-                        pakaian = new Jaket(warna);
-                        break;
-
-                    case 6:
-                        pakaian = new Selimut(warna);
-                        break;
-                }
-            }
-
-            // Input jumlah pakaian (validasi harus lebih dari 0)
-            int jumlah;
-
-            do {
-                System.out.print("Jumlah (pcs) : ");
-                jumlah = input.nextInt();
-
-                if (jumlah <= 0) {
-                    System.out.println("Jumlah harus lebih dari 0!");
+                // Validasi pilihan pakaian
+                if (pilihjenis < 1 || pilihjenis > 6) {
+                    System.out.println("Jenis pakaian tidak tersedia!");
+                    continue;
                 }
 
-            } while (jumlah <= 0);
-            input.nextLine();
+                if (pilihjenis == 4) {
 
-            // Menyimpan informasi pakaian ke String
-            nomorPakaian++;
+                    // Jeans tidak perlu memilih warna
+                    pakaian = new Jeans();
 
-            //  Ditambah jumlah pcs
-            daftarPakaian += nomorPakaian + ". " + pakaian.getJenis()
-                    + " (" + jumlah + " pcs)\n";
+                } else {
 
-            // Menampilkan warna jika ditentukan
-            if (!pakaian.getWarna().equalsIgnoreCase("Tidak ditentukan")) {
-                daftarPakaian += "   Warna : " + pakaian.getWarna() + "\n";
+                    String warna;
+
+                    System.out.print("Warna : ");
+                    warna = input.nextLine();
+
+                    // Menentukan object berdasarkan pilihan
+                    switch (pilihjenis) {
+                        case 1:
+                            pakaian = new Kaos(warna);
+                            break;
+
+                        case 2:
+                            pakaian = new Kemeja(warna);
+                            break;
+
+                        case 3:
+                            pakaian = new Celana(warna);
+                            break;
+
+                        case 5:
+                            pakaian = new Jaket(warna);
+                            break;
+
+                        case 6:
+                            pakaian = new Selimut(warna);
+                            break;
+                    }
+                }
+
+                // Input jumlah pakaian (validasi harus lebih dari 0)
+                int jumlah;
+                do {
+                    System.out.print("Jumlah (pcs) : ");
+                    jumlah = input.nextInt();
+
+                    if (jumlah <= 0) {
+                        System.out.println("Jumlah harus lebih dari 0!");
+                    }
+
+                } while (jumlah <= 0);
+                input.nextLine();
+
+                // Menyimpan informasi pakaian ke String
+                nomorPakaian++;
+                daftarPakaian += nomorPakaian + ". " + pakaian.getJenis()
+                        + " (" + jumlah + " pcs)\n";
+
+                // Menampilkan warna jika ditentukan
+                if (!pakaian.getWarna().equalsIgnoreCase("Tidak ditentukan")) {
+                    daftarPakaian += "   Warna : " + pakaian.getWarna() + "\n";
+                }
+
+                // Menampilkan catatan jika tersedia
+                // (otomatis memakai versi milik anaknya: overriding)
+                if (!pakaian.getCatatan().isEmpty()) {
+                    daftarPakaian += "   Catatan : " + pakaian.getCatatan() + "\n";
+                }
+
+                System.out.println("Pakaian berhasil ditambahkan!");
+                System.out.print("\nTambah pakaian lagi? (y/n) : ");
+                tambah = input.nextLine();
             }
 
-            // Menampilkan catatan jika tersedia
-            // (otomatis memakai versi milik anaknya: overriding)
-            if (!pakaian.getCatatan().isEmpty()) {
-                daftarPakaian += "   Catatan : " + pakaian.getCatatan() + "\n";
-            }
+                // Perulangan untuk memilih layanan
+                while (layanan == null) {
 
-            System.out.println("Pakaian berhasil ditambahkan!");
+                    System.out.println("\n------------------------------");
+                    System.out.println("        Pilih Layanan         ");
+                    System.out.println("------------------------------");
+                    System.out.println("1. Reguler - Rp7000/Kg");
+                    System.out.println("2. Express - Rp10000/Kg");
+                    System.out.println("3. Sameday - Rp15000/Kg");
 
-            // Menanyakan apakah ingin menambah pakaian
-            System.out.print("\nTambah pakaian lagi? (y/n) : ");
-            tambah = input.nextLine();
-        }
+                    System.out.print("\nPilih layanan (1-3) : ");
+                    pilihlayanan = input.nextInt();
 
-        // Perulangan untuk memilih layanan
-        while (layanan == null) {
+                    // Variabel bertipe induk (Layanan) boleh diisi objek anak
+                    switch (pilihlayanan) {
+                        case 1:
+                            layanan = new Reguler();
+                            break;
 
-            System.out.println("\n------------------------------");
-            System.out.println("        Pilih Layanan         ");
-            System.out.println("------------------------------");
-            System.out.println("1. Reguler - Rp7000/Kg");
-            System.out.println("2. Express - Rp10000/Kg");
-            System.out.println("3. Sameday - Rp15000/Kg");
+                        case 2:
+                            layanan = new Express();
+                            break;
 
-            System.out.print("\nPilih layanan (1-3) : ");
-            pilihlayanan = input.nextInt();
+                        case 3:
+                            layanan = new Sameday();
+                            break;
 
-            // Variabel bertipe induk (Layanan) boleh diisi objek anak
-            switch (pilihlayanan) {
-                case 1:
-                    layanan = new Reguler();
-                    break;
+                        default:
+                            System.out.println("Layanan tidak tersedia!");
+                    }
+                }
+                        // Mengatur data layanan
+                        laundry.setNamalayanan(layanan.getNamaLayanan());
+                        laundry.setHargaperkg(layanan.getHargaPerKg());
+                        totalbiaya = laundry.hitungtotal();
 
-                case 2:
-                    layanan = new Express();
-                    break;
+                        // Menghitung diskon 10%
+                        if (totalbiaya > 50000) {
+                            diskon = laundry.hitungdiskon(totalbiaya);
+                        } else {
+                            diskon = 0;
+                        }
 
-                case 3:
-                    layanan = new Sameday();
-                    break;
+                        // Menghitung total pembayaran
+                        totalbayar = totalbiaya - diskon;
 
-                default:
-                    System.out.println("Layanan tidak tersedia!");
-            }
-        }
+                        // Menampilkan struk laundry
+                        System.out.println("\n==============================");
+                        System.out.println("         Struk Laundry        ");
+                        System.out.println("==============================");
 
-        // Mengatur data layanan
-        laundry.setNamalayanan(layanan.getNamaLayanan());
-        laundry.setHargaperkg(layanan.getHargaPerKg());
-        totalbiaya = laundry.hitungtotal();
+                        System.out.println("Nama Pelanggan : " + laundry.getNamapelanggan());
+                        System.out.println("No Telephone   : " + laundry.getNohp());
 
-        // Menghitung diskon 10%
-        if (totalbiaya > 50000) {
-            diskon = laundry.hitungdiskon(totalbiaya);
-        } else {
-            diskon = 0;
-        }
+                        System.out.println("------------------------------");
+                        System.out.println("Daftar Pakaian :");
 
-        // Menghitung total pembayaran
-        totalbayar = totalbiaya - diskon;
+                        System.out.print(daftarPakaian);
 
-        // Menampilkan struk laundry
-        System.out.println("\n==============================");
-        System.out.println("         Struk Laundry        ");
-        System.out.println("==============================");
+                        // Menampilkan informasi layanan
+                        System.out.println("------------------------------");
+                        System.out.println("Layanan        : " + layanan.getNamaLayanan());
+                        System.out.println("Estimasi       : " + layanan.getEstimasi());
+                        System.out.println("Berat Cucian   : " + laundry.getBeratpakaian() + " Kg");
 
-        System.out.println("Nama Pelanggan : " + laundry.getNamapelanggan());
-        System.out.println("No Telephone   : " + laundry.getNohp());
+                        // Menampilkan rincian pembayaran
+                        System.out.println("------------------------------");
+                        System.out.println("Total Biaya    : Rp. " + totalbiaya);
 
-        System.out.println("------------------------------");
-        System.out.println("Daftar Pakaian :");
+                        if (totalbiaya > 50000) {
+                            System.out.println("Selamat! Anda mendapatkan diskon 10%");
+                        } else {
+                            System.out.println("Belum memenuhi syarat diskon");
+                        }
 
-        System.out.print(daftarPakaian);
+                        System.out.println("Diskon         : Rp. " + diskon);
+                        System.out.println("Total Bayar    : Rp. " + totalbayar);
 
-        // Menampilkan informasi layanan
-        System.out.println("------------------------------");
-        System.out.println("Layanan        : " + layanan.getNamaLayanan());
-        System.out.println("Estimasi       : " + layanan.getEstimasi());
-        System.out.println("Berat Cucian   : " + laundry.getBeratpakaian() + " Kg");
+                        // Penutup transaksi
+                        System.out.println("==============================");
+                        System.out.println("Terimakasih telah memakai layanan kami");
 
-        // Menampilkan rincian pembayaran
-        System.out.println("------------------------------");
-        System.out.println("Total Biaya    : Rp. " + totalbiaya);
-
-        if (totalbiaya > 50000) {
-            System.out.println("Selamat! Anda mendapatkan diskon 10%");
-        } else {
-            System.out.println("Belum memenuhi syarat diskon");
-        }
-
-        System.out.println("Diskon         : Rp. " + diskon);
-        System.out.println("Total Bayar    : Rp. " + totalbayar);
-
-        // Penutup transaksi
-        System.out.println("==============================");
-        System.out.println("Terimakasih telah memakai layanan kami");
-
-        // Pertemuan 7: ubah static variable, panggil static method
-        jumlahTransaksi++;
-        tampilJumlahTransaksi();
-
-        // Menutup Scanner
-        input.close();
+                        // Pertemuan 7: ubah static variable, panggil static method
+                        jumlahTransaksi++;
+                        tampilJumlahTransaksi();
     }
 }

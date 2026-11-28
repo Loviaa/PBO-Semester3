@@ -1,5 +1,6 @@
 package Projek_Individu;
 // Multilevel - subclass diwariskan kembali kepada subclass lainnya.
+
 // CLASS INDUK (PARENT)
 public class Layanan {
 

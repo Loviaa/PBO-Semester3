@@ -1,6 +1,5 @@
 package Projek_Individu;
 import java.util.Scanner;
-
 //Pertemuan 6 (Encapsulation)
 
 public class Main6 {
@@ -57,57 +56,56 @@ public class Main6 {
                 laundry.setHargaperkg(0);
                 System.out.println("Layanan tidak tersedia");
         }
+                if (laundry.getHargaperkg() > 0) {
 
-        if (laundry.getHargaperkg() > 0) {
+                    System.out.print("Masukkan Berat Pakaian (Kg) : ");
+                    double berat = input.nextDouble();
 
-            System.out.print("Masukkan Berat Pakaian (Kg) : ");
-            double berat = input.nextDouble();
+                    laundry.setBeratpakaian(berat);
 
-            laundry.setBeratpakaian(berat);
+                    if (laundry.getBeratpakaian() > 0) {
 
-            if (laundry.getBeratpakaian() > 0) {
+                        // hitung total biaya
+                        totalbiaya = laundry.hitungtotal();
 
-                // hitung total biaya
-                totalbiaya = laundry.hitungtotal();
+                        // cek diskon
+                        if (totalbiaya > 50000) {
+                            diskon = laundry.hitungdiskon(totalbiaya);
+                        } else {
+                            diskon = 0;
+                        }
 
-                // cek diskon
-                if (totalbiaya > 50000) {
-                    diskon = laundry.hitungdiskon(totalbiaya);
-                } else {
-                    diskon = 0;
+                        // Menghitung total setelah diskon
+                        totalbayar = totalbiaya - diskon;
+
+                        // Menampilkan struk laundry
+                        System.out.println("==============================");
+                        System.out.println("         Struk Laundry        ");
+                        System.out.println("==============================");
+
+                        System.out.println("Nama Pelanggan : " + laundry.getNamapelanggan());
+                        System.out.println("No Telephone   : " + laundry.getNohp());
+                        System.out.println("Layanan        : " + laundry.getNamalayanan());
+                        System.out.println("Berat Pakaian  : " + laundry.getBeratpakaian() + " Kg");
+                        System.out.println("------------------------------");
+                        System.out.println("Total Biaya    : Rp. " + totalbiaya);
+
+                        if (totalbiaya > 50000) {
+                            System.out.println("Selamat! Anda mendapatkan diskon 10%");
+                        } else {
+                            System.out.println("Belum memenuhi syarat diskon");
+                        }
+
+                        System.out.println("Diskon         : Rp. " + diskon);
+                        System.out.println("Total Bayar    : Rp. " + totalbayar);
+
+                        System.out.println("==============================");
+                        System.out.println(
+                                "Terimakasih telah memakai layanan kami");
+
+                    }   else {
+                        System.out.println("Berat Pakaian harus lebih dari 0");
+                        }
                 }
-
-                // Menghitung total setelah diskon
-                totalbayar = totalbiaya - diskon;
-
-                // Menampilkan struk laundry
-                System.out.println("==============================");
-                System.out.println("         Struk Laundry        ");
-                System.out.println("==============================");
-
-                System.out.println("Nama Pelanggan : " + laundry.getNamapelanggan());
-                System.out.println("No Telephone   : " + laundry.getNohp());
-                System.out.println("Layanan        : " + laundry.getNamalayanan());
-                System.out.println("Berat Pakaian  : " + laundry.getBeratpakaian() + " Kg");
-                System.out.println("------------------------------");
-                System.out.println("Total Biaya    : Rp. " + totalbiaya);
-
-                if (totalbiaya > 50000) {
-                    System.out.println("Selamat! Anda mendapatkan diskon 10%");
-                } else {
-                    System.out.println("Belum memenuhi syarat diskon");
-                }
-
-                System.out.println("Diskon         : Rp. " + diskon);
-                System.out.println("Total Bayar    : Rp. " + totalbayar);
-
-                System.out.println("==============================");
-                System.out.println(
-                        "Terimakasih telah memakai layanan kami");
-
-            } else {
-                System.out.println("Berat Pakaian harus lebih dari 0");
-            }
-        }
     }
 }
