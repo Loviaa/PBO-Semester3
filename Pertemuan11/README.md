@@ -173,7 +173,7 @@ public class Soal3 {
 ### Output
 
 ```
-Masukkan umur: Sepuluh
+Masukkan umur: abc
 Harus berupa angka!
 Masukkan umur: dua puluh
 Harus berupa angka!
