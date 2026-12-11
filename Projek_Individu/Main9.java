@@ -1,19 +1,19 @@
 package Projek_Individu;
-import java.util.Scanner;
+import java.util.Scanner; //program bisa nerima input
 
 public class Main9 {
-    // Pertemuan 7: static variable
-    static int jumlahTransaksi = 0;
+    // Pertemuan 7: static variable ,  (static - manggilnya langsung di main tanpa buat objek baru)
+    static int jumlahTransaksi = 0; //variable milik class, 0 karena belum ada transaksi 
 
     // Pertemuan 7: static method
     static void tampilJumlahTransaksi() {
         System.out.println("Total transaksi berhasil : " + jumlahTransaksi);
     }
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
+        Scanner input = new Scanner(System.in); //buat baca input pengguna
 
         // Pertemuan 7: membuat objek Laundry7
-        Laundry7 laundry = new Laundry7();
+        Laundry7 laundry = new Laundry7(); //mau pake method di class dia
 
         // Deklarasi variabel
         String nama, noTelp;
@@ -27,7 +27,7 @@ public class Main9 {
 
         int pilihanPakaian, pilihanWarna;
         int jumlah, pilihanLayanan, tambah;
-        int nomor = 1;
+        int nomor = 1; // memberikan nomor urut pada daftar pakaian.
 
         System.out.println("===== LAUNDRY =====");
 
@@ -101,7 +101,7 @@ public class Main9 {
                 System.out.println("Jumlah harus lebih dari 0!");
                 System.out.print("Jumlah (pcs): ");
                 jumlah = input.nextInt();
-            }
+            } //diulang sampe kondisinya bener 
 
             // Pertemuan 8 dan 9: inheritance
             // Objek dibuat menggunakan tipe class anak masing-masing
@@ -115,6 +115,9 @@ public class Main9 {
                     daftarPakaian += "   Warna : " + kaos.getWarna() + "\n";
                     break;
                 }
+
+                //+= menambahkan isi baru ke variabel yang sudah ada.
+                
 
                 case 2: {
                     Kemeja kemeja = new Kemeja(warna);
@@ -246,7 +249,7 @@ public class Main9 {
 
         // Menampilkan struk
         System.out.println("\n========== STRUK LAUNDRY ==========");
-        System.out.println("Nama Pelanggan : " + laundry.getNamapelanggan());
+        System.out.println("Nama Pelanggan : " + laundry.getNamapelanggan()); //data pelanggan sebelumnya disimpan lwt setter.
         System.out.println("No Telephone   : " + laundry.getNohp());
         System.out.println("Berat Cucian   : " + laundry.getBeratpakaian() + " Kg");
 
