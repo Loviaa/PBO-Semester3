@@ -1,44 +1,55 @@
 package Pertemuan10;
-
-class Animal { // Superclass
-    void animalSound() {
-        System.out.println("Hewan itu membuat suara");
-    }
-}
-
-class Cat extends Animal { // Subclass
-    @Override
-    void animalSound() {
-        System.out.println("Kucing bersuara: Meow Meow Meow");
-    }
-}
-
-class Tiger extends Animal { // Subclass
-    @Override
-    void animalSound() {
-        System.out.println("Harimau bersuara: Ngaunggg");
-    }
-}
-
-class Dog extends Animal { // Subclass
-    @Override
-    void animalSound() {
-        System.out.println("Anjing bersuara: Woof Woof Woof");
-    }
-}
+import java.util.Scanner;
 
 public class Main3 {
     public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
 
-        Animal[] list = {
-            new Animal(),
-            new Cat(),
-            new Tiger(),
-            new Dog()
-        };
+        // Input data hewan
+        System.out.println("=== PROGRAM DATA HEWAN ===");
 
-        for (Animal hewan : list) {
-            hewan.animalSound();
+        System.out.print("Nama Hewan: ");
+        String nama = input.nextLine();
+
+        System.out.print("Jenis Hewan: ");
+        String jenisHewan = input.nextLine();
+
+        System.out.print("Jenis Makanan: ");
+        String jenisMakanan = input.nextLine();
+
+        // Memilih cara bergerak
+        System.out.println("===  CARA BERGERAK ===");
+        System.out.println("1. Berjalan");
+        System.out.println("2. Berenang");
+        System.out.println("3. Terbang");
+
+        System.out.print("Pilih (1-3): ");
+        int pilihan = input.nextInt();
+
+        // buat objek berdasarkan pilihan
+        Hewan h;
+
+        switch (pilihan) {
+            case 1:
+                h = new Berjalan(nama, jenisHewan, jenisMakanan); //p. buat objek 
+                break;
+
+            case 2:
+                h = new Berenang(nama, jenisHewan, jenisMakanan);
+                break;
+
+            case 3:
+                h = new Terbang(nama, jenisHewan, jenisMakanan);
+                break;
+
+            default:
+                System.out.println("Pilihan tidak tersedia!");
+                input.close();
+                return;
         }
+        
+        //  informasi hewan
+        System.out.println("=== INFORMASI HEWAN ===");
+        h.infoHewan();
     }
 }

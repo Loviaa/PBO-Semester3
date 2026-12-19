@@ -1,43 +1,73 @@
 package Pertemuan10;
 
-class Animal { // Superclass
-    void animalSound() {
-        System.out.println("Hewan itu membuat suara");
+// Abstract class
+abstract class Media {
+    abstract void play();
+}
+
+class Song extends Media { // Subclass
+    @Override
+    void play() {
+        System.out.println("Play song");
+    }
+
+    void setEqualizer(int level) {
+        System.out.println("Equalizer level: " + level);
     }
 }
 
-class Cat extends Animal { // Subclass
+class Video extends Media { // Subclass
     @Override
-    void animalSound() {
-        System.out.println("Kucing bersuara: Meow Meow Meow");
+    void play() {
+        System.out.println("Play video");
+    }
+
+    void setSubtitle(boolean on) {
+        System.out.println("Subtitle: " + on);
     }
 }
 
-class Tiger extends Animal { // Subclass
+class Podcast extends Media { // Subclass
     @Override
-    void animalSound() {
-        System.out.println("Harimau bersuara: Ngaunggg");
+    void play() {
+        System.out.println("Play podcast");
     }
-}
 
-class Dog extends Animal { // Subclass Baru
-    @Override
-    void animalSound() {
-        System.out.println("Anjing bersuara: Woof Woof Woof");
+    void setSpeed(double s) {
+        System.out.println("Playback speed: " + s);
     }
 }
 
 public class Main2 {
     public static void main(String[] args) {
 
-        Animal hewan1 = new Animal();
-        Animal hewan2 = new Cat();
-        Animal hewan3 = new Tiger();
-        Animal hewan4 = new Dog();
+        // Upcasting
+        Media[] playlist = {
+            new Song(),
+            new Video(),
+            new Podcast(),
+            new Song()
+        };
 
-        hewan1.animalSound();
-        hewan2.animalSound();
-        hewan3.animalSound();
-        hewan4.animalSound();
+        // Polimorfisme runtime
+        for (Media media : playlist) {
+            media.play();
+
+            // Downcasting aman menggunakan instanceof
+            if (media instanceof Song) {
+                Song lagu = (Song) media;
+                lagu.setEqualizer(5);
+
+            } else if (media instanceof Video) {
+                Video video = (Video) media;
+                video.setSubtitle(true);
+
+            } else if (media instanceof Podcast) {
+                Podcast podcast = (Podcast) media;
+                podcast.setSpeed(1.5); 
+            }
+
+            System.out.println();
+        }
     }
 }
